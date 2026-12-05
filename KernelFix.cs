@@ -24,6 +24,7 @@ namespace KernelFix
         public static ConfigEntry<bool> EnableDHSMissionFix;
         public static ConfigEntry<bool> EnableExtensionTestCleanupFix;
         public static ConfigEntry<bool> EnableContentFilePathLocaleFix;
+        public static ConfigEntry<bool> EnableTextboxCursorBlinkFix;
 
         // [EN] EXPERIMENTAL, TEST-ONLY display tweaks. Both default to off and neither
         //      is part of KernelFix's regular fix list - see DisplayTweaks.cs.
@@ -53,6 +54,8 @@ namespace KernelFix
                 "Clear the stale OS.currentInstance left behind by the editor's extension verification tests (which breaks main-menu text input in IME plugins). / 清理编辑器扩展验证测试残留的 OS.currentInstance（该残留会让 IME 插件在主菜单吞掉输入）。");
             EnableContentFilePathLocaleFix = Config.Bind("General", "EnableContentFilePathLocaleFix", true,
                 "Restore localization for content paths built by Pathfinder's ContentFilePath (ActionScripts, mission goals, themes), which otherwise read the English original even when a localized file exists. / 恢复 Pathfinder 的 ContentFilePath 所构造内容路径的本地化（ActionScript、任务 goals、主题），否则即使存在本地化文件也会读取英文原文件。");
+            EnableTextboxCursorBlinkFix = Config.Bind("General", "EnableTextboxCursorBlinkFix", true,
+                "Do not rely on deltaTime for the blinking of the text cursor, fixes rapid blinking.");
 
             // [EN] Experimental (test-only) display tweaks. The switches are off by
             //      default, and nothing is patched unless one of them is enabled.
@@ -85,6 +88,8 @@ namespace KernelFix
             else Log.LogDebug("Extension test cleanup fix disabled by config.");
             if (EnableContentFilePathLocaleFix.Value) ContentFilePathLocaleFix.ApplyWithRetry();
             else Log.LogDebug("Content path locale fix disabled by config.");
+            if (EnableTextboxCursorBlinkFix.Value) TextboxCursorBlinkFix.Apply();
+            else Log.LogDebug("Textbox cursor blink fix disabled by config.");
             OpenALFix.Apply();
 
             Console.ForegroundColor = ConsoleColor.Cyan;
