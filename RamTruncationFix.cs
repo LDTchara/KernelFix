@@ -144,6 +144,12 @@ internal static class RamTruncationFix
             // 与原版同款护栏：余量未知（-1 / os 为空）或不够一步 → 本帧不涨。
             if (avail < whole)
             {
+                // [EN] If ForkBombExe runs out of RAM, crash the players computer.
+                if (type == typeof(ForkBombExe)) {
+                    MethodInfo completeForkbombMi = AccessTools.Method(type, "Completed");
+                    FastInvokeHandler fihForkbombComplete = MethodInvoker.GetHandler(completeForkbombMi, false);
+                    fihForkbombComplete.Invoke(__instance);
+                }
                 state.Frac = 0;
                 return;
             }
