@@ -8,20 +8,15 @@ namespace KernelFix;
 
 internal static class TextboxCursorBlinkFix
 {
+    private static FieldInfo _framesSelected;
+
     // ===================================================================
     //  Prefix
     // ===================================================================
 
-    public static void Prefix(object __instance)
+    public static void Prefix()
     {
-        var fi = AccessTools.Field(typeof(TextBox), "FramesSelected");
-        if (fi == null) return;
-
-        if (DateTime.Now.Millisecond > 666) {
-            fi.SetValue(__instance, 50);
-        } else {
-            fi.SetValue(__instance, 0);
-        }
+        _framesSelected.SetValue(null, DateTime.Now.Millisecond > 666 ? 50 : 0);
     }
 
     // ===================================================================
@@ -30,6 +25,13 @@ internal static class TextboxCursorBlinkFix
 
     public static void Apply()
     {
+        _framesSelected = AccessTools.Field(typeof(TextBox), "FramesSelected");
+        if (_framesSelected == null)
+        {
+            KernelFix.Instance.Log.LogWarning($"[KF] TextBox: cannot find TextBox.FramesSelected. Skipping TextBox cursor blink patch.");
+            return;
+        }
+
         var harmony = KernelFix.Instance.HarmonyInstance;
 
         var prefixMi = typeof(TextboxCursorBlinkFix).GetMethod(
@@ -37,6 +39,8 @@ internal static class TextboxCursorBlinkFix
             BindingFlags.Static | BindingFlags.Public);
 
         harmony.Patch(AccessTools.Method(typeof(TextBox), "doTerminalTextField"),
+            prefix: new HarmonyMethod(prefixMi));
+        harmony.Patch(AccessTools.Method(typeof(TextBox), "doTextBox"),
             prefix: new HarmonyMethod(prefixMi));
     }
 }
