@@ -161,6 +161,12 @@ KernelFix is a **Pathfinder / BepInEx global plugin** for **Hacknet** that fixes
 - Fix: append vanilla's localized lookup to `ContentFilePath()` (returns the input unchanged when no localized copy exists; extension mode is unaffected).
 - Toggle via `EnableContentFilePathLocaleFix`.
 
+#### TextBox Cursor Blink Fix
+- Fixes the cursor in textboxes blinking rapidly (or slowly) at framerates other than 60FPS.
+- Root cause: Hacknet adds 1 to `FramesSelected` every frame, and checks `FramesSelected % 60 < 40` for the cursor blinking animation.
+- Fix: Force `FramesSelected` to result in the cursor being white/gray based on `DateTime.Now.Millisecond > 666` instead of a frame counter.
+- Toggle via `EnableTextboxCursorBlinkFix`.
+
 ### 🧪 Experimental Features (**TEST ONLY**, off by default)
 
 > ⚠️ These two are **not regular fixes**. They exist to probe and compare frame-rate-dependent behaviour, and **both default to off**. They change the game's frame rate and timing, so enable them only while testing and restore the defaults afterwards. Both live in the `[Experimental]` section of the config file.
