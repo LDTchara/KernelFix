@@ -62,6 +62,12 @@ KernelFix 是一款 **Hacknet** 的 **Pathfinder / BepInEx 全局插件**，修�
 - 修复：为 `ContentFilePath()` 补上原版语义的本地化查询（无本地化副本时原样返回，扩展模式不受影响）。
 - 可通过 `EnableContentFilePathLocaleFix` 开关关闭。
 
+#### ⌨️ 文本框光标闪烁修复
+- 修复文本框光标在非 60FPS 下快速闪烁（或变慢）的问题。
+- 根因：Hacknet 每帧给 `FramesSelected` 加 1，再用 `FramesSelected % 60 < 40` 判断光标颜色；帧率越高，闪烁越快。
+- 修复：按 `DateTime.Now.Millisecond > 666` 强制 `FramesSelected` 为 0/50，使光标白/灰切换与帧率解耦。
+- 可通过 `EnableTextboxCursorBlinkFix` 开关关闭。
+
 ### 🧪 实验性功能（**仅供测试**，默认关闭）
 
 > ⚠️ 下面两项**不属于常规修复**，只是为了排查/对比与帧率相关的行为而提供，**默认均关闭**。它们会改变游戏的帧率与计时表现，请只在测试时开启，测完请改回默认。两项都在配置文件的 `[Experimental]` 段。

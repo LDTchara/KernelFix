@@ -55,7 +55,7 @@ namespace KernelFix
             EnableContentFilePathLocaleFix = Config.Bind("General", "EnableContentFilePathLocaleFix", true,
                 "Restore localization for content paths built by Pathfinder's ContentFilePath (ActionScripts, mission goals, themes), which otherwise read the English original even when a localized file exists. / 恢复 Pathfinder 的 ContentFilePath 所构造内容路径的本地化（ActionScript、任务 goals、主题），否则即使存在本地化文件也会读取英文原文件。");
             EnableTextboxCursorBlinkFix = Config.Bind("General", "EnableTextboxCursorBlinkFix", true,
-                "Do not rely on deltaTime for the blinking of the text cursor, fixes rapid blinking.");
+                "Do not rely on deltaTime for the blinking of the text cursor, fixes rapid blinking. / 不再依赖 deltaTime 控制文本光标闪烁，修复高刷新率下的快速闪烁。");
 
             // [EN] Experimental (test-only) display tweaks. The switches are off by
             //      default, and nothing is patched unless one of them is enabled.
