@@ -65,6 +65,9 @@ internal static class RamTruncationFix
 
     private sealed class AccumState { public float Frac; }
 
+    private static readonly MethodInfo ForkbombCompletedMi = AccessTools.Method(typeof(ForkBombExe), "Completed");
+    private static readonly FastInvokeHandler ForkbombCompletedFih = ForkbombCompletedMi == null ? null : MethodInvoker.GetHandler(ForkbombCompletedMi, false);
+
     /// <summary>
     /// [EN] Diagnostic trace (off by default, <c>EnableRamTruncationTrace</c>).
     /// [CN] 诊断追踪（默认关，<c>EnableRamTruncationTrace</c>）。
@@ -144,6 +147,11 @@ internal static class RamTruncationFix
             // 与原版同款护栏：余量未知（-1 / os 为空）或不够一步 → 本帧不涨。
             if (avail < whole)
             {
+                // [EN] If ForkBombExe runs out of RAM, crash the players computer.
+                if (type == typeof(ForkBombExe))
+                {
+                    ForkbombCompletedFih.Invoke(__instance);
+                }
                 state.Frac = 0;
                 return;
             }
