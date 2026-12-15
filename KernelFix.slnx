@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/KernelFix.csproj" />
+  <Project Path="src/KernelFix.Extension.csproj" />
+</Solution>

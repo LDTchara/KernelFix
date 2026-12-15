@@ -128,11 +128,11 @@ ForbidFeatures = EnableIRCDelayFix
    ```bash
    git clone https://github.com/LDTchara/KernelFix.git
    ```
-2. 使用 Visual Studio 打开 `KernelFix.sln`（或通过 `dotnet` 命令行构建）：
+2. 使用 Visual Studio 打开 `KernelFix.slnx`（或通过 `dotnet` 命令行构建）：
    ```bash
-   dotnet build KernelFix.sln -c Release
+   dotnet build KernelFix.slnx -c Release
    # 扩展版单独构建
-   dotnet build KernelFix.Extension.csproj -c Release
+   dotnet build src/KernelFix.Extension.csproj -c Release
    ```
 3. 项目引用（Harmony、BepInEx、FNA 等）指向游戏安装目录下的 `libs` 文件夹，可按需调整。
 
@@ -262,11 +262,11 @@ ForbidFeatures = EnableIRCDelayFix
    ```bash
    git clone https://github.com/LDTchara/KernelFix.git
    ```
-2. Open `KernelFix.sln` in Visual Studio (or build with `dotnet`):
+2. Open `KernelFix.slnx` in Visual Studio (or build with `dotnet`):
    ```bash
-   dotnet build KernelFix.sln -c Release
+   dotnet build KernelFix.slnx -c Release
    # extension build only
-   dotnet build KernelFix.Extension.csproj -c Release
+   dotnet build src/KernelFix.Extension.csproj -c Release
    ```
 3. The project references (Harmony, BepInEx, FNA, etc.) point to the `libs` folder inside your Hacknet installation; adjust them if necessary.
 

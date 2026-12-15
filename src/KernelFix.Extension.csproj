@@ -1,9 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
+    <AssemblyName>KernelFix.Extension</AssemblyName>
+    <DefineConstants>$(DefineConstants);KF_EXTENSION</DefineConstants>
     <LangVersion>11</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>CS8500</NoWarn>
     <AnalysisMode>Recommended</AnalysisMode>
@@ -12,44 +15,56 @@
 
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>libs\0Harmony.dll</HintPath>
+      <HintPath>..\libs\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="BepInEx.Core">
-      <HintPath>libs\BepInEx.Core.dll</HintPath>
+      <HintPath>..\libs\BepInEx.Core.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="BepInEx.Hacknet">
-      <HintPath>libs\BepInEx.Hacknet.dll</HintPath>
+      <HintPath>..\libs\BepInEx.Hacknet.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="FNA">
-      <HintPath>libs\FNA.dll</HintPath>
+      <HintPath>..\libs\FNA.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Hacknet">
-      <HintPath>libs\HacknetPathfinder.exe</HintPath>
+      <HintPath>..\libs\HacknetPathfinder.exe</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
-      <HintPath>libs\Mono.Cecil.dll</HintPath>
+      <HintPath>..\libs\Mono.Cecil.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="MonoMod.RuntimeDetour">
-      <HintPath>libs\MonoMod.RuntimeDetour.dll</HintPath>
+      <HintPath>..\libs\MonoMod.RuntimeDetour.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="MonoMod.Utils">
-      <HintPath>libs\MonoMod.Utils.dll</HintPath>
+      <HintPath>..\libs\MonoMod.Utils.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="PathfinderAPI">
-      <HintPath>libs\PathfinderAPI.dll</HintPath>
+      <HintPath>..\libs\PathfinderAPI.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
 
-	<!-- Release 发布产物只保留 KernelFix.dll：
+  <ItemGroup>
+    <Compile Include="KernelFix.cs" />
+    <Compile Include="FeatureId.cs" />
+    <Compile Include="FeatureState.cs" />
+    <Compile Include="FeatureStateClient.cs" />
+    <Compile Include="ExtensionRequirements.cs" />
+    <Compile Include="RamTruncationFix.cs" />
+    <Compile Include="IRCFix.cs" />
+    <Compile Include="TextboxCursorBlinkFix.cs" />
+    <Compile Include="DHSMissionFix.cs" />
+  </ItemGroup>
+
+	<!-- Release 发布产物只保留 KernelFix.Extension.dll：
 	     - 不生成 .pdb 调试符号（DebugType none）
 	     - 不生成 .dll.config 绑定重定向（CLR 只读宿主 exe 的 .config，
 	       插件 DLL 的 .config 不会被加载，只是噪音） -->
