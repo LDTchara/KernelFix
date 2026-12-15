@@ -18,7 +18,7 @@ namespace KernelFix
 
         private static bool FixBackdate(SAAddIRCMessage __instance, object os_obj)
         {
-            if (KernelFix.EnableIRCDelayFix?.Value != true)
+            if (KernelFix.IsFeatureSuppressed(FeatureId.IRCDelayFix))
                 return true;
 
             if (__instance.Delay >= 0f)

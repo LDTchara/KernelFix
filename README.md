@@ -91,6 +91,33 @@ KernelFix 是一款 **Hacknet** 的 **Pathfinder / BepInEx 全局插件**，修�
 
 > **无需额外安装 BepInEx** – Pathfinder 已包含所需运行环境。
 
+### 🧩 全局版与扩展版
+
+KernelFix 现在有两个构建产物：
+
+- **全局版** `KernelFix.dll`：放在 `BepInEx/plugins/`，启动即加载，提供全部功能。
+- **扩展版** `KernelFix.Extension.dll`：放在扩展的 `Plugins/`，只在该扩展会话内加载，只包含：
+  - `RamTruncationFix`（含 ForkBomb）
+  - `IRCFix`
+  - `TextboxCursorBlinkFix`
+  - `DHSMissionFix`
+
+扩展版不包含 DPI、OpenAL、显示调整、编辑器测试清理、语言恢复、内容路径本地化；这些仍需全局版。
+
+扩展版配置位于 `<扩展>/Plugins/Configs/com.LDTchara.KernelFix.Extension.cfg`：
+
+```ini
+[Requirements]
+RequireFeatures = EnableRamTruncationFix, EnableDHSMissionFix
+ForbidFeatures = EnableIRCDelayFix
+```
+
+`RequireFeatures` / `ForbidFeatures` 接受原功能开关名（如 `EnableRamTruncationFix`）或内部完整功能名（如 `RamTruncationFix`），大小写不敏感。同一功能同时出现时 `Forbid` 优先。未列出的功能按 `[General]` 中 `EnableXxx` 的普通语义处理。
+
+- `Require`：全局版 `Active` 时由全局提供；全局未提供时扩展自己应用。
+- `Forbid`：全局版 `Active` 时按当前扩展路径会话级压制全局补丁；扩展版不支持的全局独有功能名会被警告并忽略，不能假装能压制。
+- 扩展版不再提供 `EnableGlobalFeatures` 总开关。
+
 ### ⚠️ 兼容性说明
 - 需要 **Pathfinder** 框架，否则插件不会加载。
 - 支持 **Steam** 及 **非 Steam** 版本的 Hacknet + Labyrinths。
@@ -104,6 +131,8 @@ KernelFix 是一款 **Hacknet** 的 **Pathfinder / BepInEx 全局插件**，修�
 2. 使用 Visual Studio 打开 `KernelFix.sln`（或通过 `dotnet` 命令行构建）：
    ```bash
    dotnet build KernelFix.sln -c Release
+   # 扩展版单独构建
+   dotnet build KernelFix.Extension.csproj -c Release
    ```
 3. 项目引用（Harmony、BepInEx、FNA 等）指向游戏安装目录下的 `libs` 文件夹，可按需调整。
 
@@ -196,6 +225,33 @@ KernelFix is a **Pathfinder / BepInEx global plugin** for **Hacknet** that fixes
 
 > **No separate BepInEx installation is required** – Pathfinder already provides it.
 
+### 🧩 Global Build and Extension Build
+
+KernelFix now ships two artifacts:
+
+- **Global build** `KernelFix.dll`: placed in `BepInEx/plugins/`, loaded at startup, provides every fix.
+- **Extension build** `KernelFix.Extension.dll`: placed in the extension's `Plugins/`, loaded only for that extension session, and contains only:
+  - `RamTruncationFix` (including ForkBomb)
+  - `IRCFix`
+  - `TextboxCursorBlinkFix`
+  - `DHSMissionFix`
+
+The extension build does not include DPI, OpenAL, display tweaks, editor-test cleanup, locale restore, or content-path localization; those still require the global build.
+
+Extension configuration lives at `<extension>/Plugins/Configs/com.LDTchara.KernelFix.Extension.cfg`:
+
+```ini
+[Requirements]
+RequireFeatures = EnableRamTruncationFix, EnableDHSMissionFix
+ForbidFeatures = EnableIRCDelayFix
+```
+
+`RequireFeatures` / `ForbidFeatures` accept the original toggle names (e.g. `EnableRamTruncationFix`) or internal feature names (e.g. `RamTruncationFix`), case-insensitive. If a feature appears in both lists, `Forbid` wins. Unlisted features keep the normal `EnableXxx` behavior from `[General]`.
+
+- `Require`: provided by the global build when it is `Active`; otherwise the extension applies it itself.
+- `Forbid`: when the global build is `Active`, the global patch is suppressed for the current extension path; unsupported global-only feature names are warned and ignored, not falsely treated as suppressible.
+- The extension build no longer exposes the `EnableGlobalFeatures` master switch.
+
 ### ⚠️ Compatibility
 - Requires **Pathfinder**; the plugin will not load without it.
 - Works with both **Steam** and **non‑Steam** versions of Hacknet + Labyrinths.
@@ -209,6 +265,8 @@ KernelFix is a **Pathfinder / BepInEx global plugin** for **Hacknet** that fixes
 2. Open `KernelFix.sln` in Visual Studio (or build with `dotnet`):
    ```bash
    dotnet build KernelFix.sln -c Release
+   # extension build only
+   dotnet build KernelFix.Extension.csproj -c Release
    ```
 3. The project references (Harmony, BepInEx, FNA, etc.) point to the `libs` folder inside your Hacknet installation; adjust them if necessary.
 

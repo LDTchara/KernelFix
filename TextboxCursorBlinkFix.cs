@@ -16,6 +16,9 @@ internal static class TextboxCursorBlinkFix
 
     public static void Prefix()
     {
+        if (KernelFix.IsFeatureSuppressed(FeatureId.TextboxCursorBlinkFix))
+            return;
+
         _framesSelected.SetValue(null, DateTime.Now.Millisecond > 666 ? 50 : 0);
     }
 

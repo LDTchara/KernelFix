@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'KernelFix.Extension'">
+    <BaseIntermediateOutputPath>obj\Extension\</BaseIntermediateOutputPath>
+    <OutputPath>bin\Extension\</OutputPath>
+  </PropertyGroup>
+</Project>

@@ -100,6 +100,9 @@ internal static class RamTruncationFix
 
     public static void Postfix(object __instance, float t)
     {
+        if (KernelFix.IsFeatureSuppressed(FeatureId.RamTruncationFix))
+            return;
+
         // 直接类型访问：不再用反射读 ramCost / os / isExiting。
         // 反射读失败曾被静默当成「没有余量」处理，等于关掉上限检查。
         if (__instance is not ExeModule exe)

@@ -138,6 +138,8 @@ internal static class DHSMissionFix
     /// </summary>
     public static void Prefix(object __instance, object mission)
     {
+        if (KernelFix.IsFeatureSuppressed(FeatureId.DHSMissionFix))
+            return;
         if (__instance == null || mission == null) return;
         try
         {
@@ -169,6 +171,8 @@ internal static class DHSMissionFix
     /// </summary>
     public static void Postfix(object __instance, bool __result)
     {
+        if (KernelFix.IsFeatureSuppressed(FeatureId.DHSMissionFix))
+            return;
         if (__instance == null || !__result) return;
         try
         {
