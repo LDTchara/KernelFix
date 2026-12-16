@@ -107,20 +107,20 @@ namespace KernelFix
                     if (applyChanges == null)
                     {
                         KernelFix.Instance.Log.LogWarning(
-                            "[KF] Display: GraphicsDeviceManager.ApplyChanges not found; VSync override unavailable.");
+                            "Display: GraphicsDeviceManager.ApplyChanges not found; VSync override unavailable.");
                     }
                     else
                     {
                         harmony.Patch(applyChanges,
                             postfix: new HarmonyMethod(typeof(DisplayTweaks), nameof(ApplyChangesPostfix)));
                         KernelFix.Instance.Log.LogInfo(
-                            "[KF] Display: patch hook on GraphicsDeviceManager.ApplyChanges (VSync override).");
+                            "Display: patch hook on GraphicsDeviceManager.ApplyChanges (VSync override).");
                     }
                 }
                 catch (Exception ex)
                 {
                     KernelFix.Instance.Log.LogWarning(
-                        $"[KF] Display: VSync override hook failed: {ex.Message}");
+                        $"Display: VSync override hook failed: {ex.Message}");
                 }
             }
 
@@ -133,20 +133,20 @@ namespace KernelFix
                     if (tick == null)
                     {
                         KernelFix.Instance.Log.LogWarning(
-                            "[KF] Display: Game.Tick not found; frame limiter unavailable.");
+                            "Display: Game.Tick not found; frame limiter unavailable.");
                     }
                     else
                     {
                         harmony.Patch(tick,
                             postfix: new HarmonyMethod(typeof(DisplayTweaks), nameof(TickPostfix)));
                         KernelFix.Instance.Log.LogInfo(
-                            "[KF] Display: patch hook on Game.Tick (frame limiter).");
+                            "Display: patch hook on Game.Tick (frame limiter).");
                     }
                 }
                 catch (Exception ex)
                 {
                     KernelFix.Instance.Log.LogWarning(
-                        $"[KF] Display: frame limiter hook failed: {ex.Message}");
+                        $"Display: frame limiter hook failed: {ex.Message}");
                 }
             }
         }
@@ -189,12 +189,12 @@ namespace KernelFix
                 {
                     _vsyncOverrideLogged = true;
                     KernelFix.Instance.Log.LogWarning(
-                        "[KF] Display: VSync disabled (swapInterval = 0) - experimental, test-only setting.");
+                        "Display: VSync disabled (swapInterval = 0) - experimental, test-only setting.");
                 }
                 else
                 {
                     KernelFix.Instance.Log.LogDebug(
-                        "[KF] Display: VSync re-disabled after a graphics device change.");
+                        "Display: VSync re-disabled after a graphics device change.");
                 }
                 return;
             }
@@ -203,7 +203,7 @@ namespace KernelFix
             {
                 _vsyncOverrideFailedLogged = true;
                 KernelFix.Instance.Log.LogWarning(
-                    "[KF] Display: could not reach FNA's presentation-interval entry point; " +
+                    "Display: could not reach FNA's presentation-interval entry point; " +
                     "DisableVSync has no effect.");
             }
         }
@@ -239,7 +239,7 @@ namespace KernelFix
                 catch (Exception ex)
                 {
                     KernelFix.Instance.Log.LogDebug(
-                        $"[KF] Display: presentation-interval lookup failed: {ex.Message}");
+                        $"Display: presentation-interval lookup failed: {ex.Message}");
                 }
             }
 
@@ -262,7 +262,7 @@ namespace KernelFix
                 {
                     _presentIntervalUnavailableLogged = true;
                     KernelFix.Instance.Log.LogDebug(
-                        $"[KF] Display: forcing swapInterval failed: {ex.Message}");
+                        $"Display: forcing swapInterval failed: {ex.Message}");
                 }
             }
 
@@ -299,7 +299,7 @@ namespace KernelFix
                 {
                     _limiterDisabledLogged = true;
                     KernelFix.Instance.Log.LogWarning(
-                        $"[KF] Display: EnableFpsLimit is on but FpsLimit = {limit} (<= 0), limiter inactive.");
+                        $"Display: EnableFpsLimit is on but FpsLimit = {limit} (<= 0), limiter inactive.");
                 }
                 _nextFrameTicks = 0;
                 return;
@@ -309,7 +309,7 @@ namespace KernelFix
             {
                 _limiterLoggedLimit = limit;
                 KernelFix.Instance.Log.LogWarning(
-                    $"[KF] Display: frame rate limited to {limit} fps - experimental, test-only setting.");
+                    $"Display: frame rate limited to {limit} fps - experimental, test-only setting.");
             }
 
             long frameTicks = (long)(Stopwatch.Frequency / (double)limit);
@@ -336,7 +336,7 @@ namespace KernelFix
                 {
                     _limiterRealignLogged = true;
                     KernelFix.Instance.Log.LogDebug(
-                        "[KF] Display: frame limiter re-aligned after a long frame.");
+                        "Display: frame limiter re-aligned after a long frame.");
                 }
             }
         }

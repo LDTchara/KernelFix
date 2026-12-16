@@ -44,7 +44,7 @@ internal static class LocaleRestoreFix
         var activate = AccessTools.Method(typeof(ExtensionsMenuScreen), "ActivateExtensionPage");
         if (activate == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] Locale: cannot find ActivateExtensionPage, fix skipped.");
+            KernelFix.Instance.Log.LogWarning("Locale: cannot find ActivateExtensionPage, fix skipped.");
             return;
         }
         harmony.Patch(activate,
@@ -111,7 +111,7 @@ internal static class LocaleRestoreFix
                         System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
         }
 
-        KernelFix.Instance.Log.LogDebug("[KF] Locale restore fix applied.");
+        KernelFix.Instance.Log.LogDebug("Locale restore fix applied.");
     }
 
     /// <summary>

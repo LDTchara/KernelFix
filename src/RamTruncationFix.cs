@@ -184,7 +184,7 @@ internal static class RamTruncationFix
             try
             {
                 KernelFix.Instance.Log.LogInfo(
-                    $"[KF] RAM trace: {type.Name} ramCost {exe.ramCost} -> {current} "
+                    $"RAM trace: {type.Name} ramCost {exe.ramCost} -> {current} "
                     + $"target={target} whole={whole} avail={avail}");
             }
             catch
@@ -294,12 +294,12 @@ internal static class RamTruncationFix
             if (mi == null)
             {
                 KernelFix.Instance.Log.LogWarning(
-                    $"[KF] RAM: cannot find {type.Name}.{method}, skipping.");
+                    $"RAM: cannot find {type.Name}.{method}, skipping.");
                 continue;
             }
 
             harmony.Patch(mi, postfix: new HarmonyMethod(postfixMi));
-            KernelFix.Instance.Log.LogDebug($"[KF] RAM: patched {type.Name}.{method}");
+            KernelFix.Instance.Log.LogDebug($"RAM: patched {type.Name}.{method}");
         }
     }
 }

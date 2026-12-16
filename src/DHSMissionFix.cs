@@ -69,7 +69,7 @@ internal static class DHSMissionFix
         _hubType = AccessTools.TypeByName("Hacknet.DLCHubServer");
         if (_hubType == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] DHS: DLCHubServer type not found, skipping.");
+            KernelFix.Instance.Log.LogWarning("DHS: DLCHubServer type not found, skipping.");
             return;
         }
 
@@ -79,14 +79,14 @@ internal static class DHSMissionFix
         _osFi = AccessTools.Field(_hubType, "os");
         if (_autoClearFi == null || _activeFi == null || _reSerializeMi == null || _osFi == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] DHS: DLCHubServer reflection failed, skipping.");
+            KernelFix.Instance.Log.LogWarning("DHS: DLCHubServer reflection failed, skipping.");
             return;
         }
 
         _currentMissionFi = AccessTools.Field(typeof(OS), "currentMission");
         if (_currentMissionFi == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] DHS: OS.currentMission not found, skipping.");
+            KernelFix.Instance.Log.LogWarning("DHS: OS.currentMission not found, skipping.");
             return;
         }
 
@@ -100,14 +100,14 @@ internal static class DHSMissionFix
         }
         if (_isCompleteFi == null || _missionFi == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] DHS: ClaimableMission fields not found, skipping.");
+            KernelFix.Instance.Log.LogWarning("DHS: ClaimableMission fields not found, skipping.");
             return;
         }
 
         var mi = AccessTools.Method(_hubType, "PlayerAttemptCompleteMission");
         if (mi == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] DHS: PlayerAttemptCompleteMission not found, skipping.");
+            KernelFix.Instance.Log.LogWarning("DHS: PlayerAttemptCompleteMission not found, skipping.");
             return;
         }
 
@@ -117,7 +117,7 @@ internal static class DHSMissionFix
             postfix: new HarmonyMethod(typeof(DHSMissionFix).GetMethod(
                 nameof(Postfix), BindingFlags.Static | BindingFlags.Public)));
 
-        KernelFix.Instance.Log.LogDebug("[KF] DHS: patched DLCHubServer.PlayerAttemptCompleteMission");
+        KernelFix.Instance.Log.LogDebug("DHS: patched DLCHubServer.PlayerAttemptCompleteMission");
     }
 
     // ===================================================================

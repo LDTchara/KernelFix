@@ -31,7 +31,7 @@ internal static class TextboxCursorBlinkFix
         _framesSelected = AccessTools.Field(typeof(TextBox), "FramesSelected");
         if (_framesSelected == null)
         {
-            KernelFix.Instance.Log.LogWarning($"[KF] TextBox: cannot find TextBox.FramesSelected. Skipping TextBox cursor blink patch.");
+            KernelFix.Instance.Log.LogWarning($"TextBox: cannot find TextBox.FramesSelected. Skipping TextBox cursor blink patch.");
             return;
         }
 

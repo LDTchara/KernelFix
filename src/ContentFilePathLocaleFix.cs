@@ -55,7 +55,7 @@ namespace KernelFix
             if (type == null)
             {
                 KernelFix.Instance.Log.LogWarning(
-                    "[KF] ContentLocale: Pathfinder.Util.StringExtensions not found (Pathfinder not installed?), skipping.");
+                    "ContentLocale: Pathfinder.Util.StringExtensions not found (Pathfinder not installed?), skipping.");
                 return;
             }
 
@@ -63,7 +63,7 @@ namespace KernelFix
             if (target == null)
             {
                 KernelFix.Instance.Log.LogWarning(
-                    "[KF] ContentLocale: StringExtensions.ContentFilePath not found, skipping.");
+                    "ContentLocale: StringExtensions.ContentFilePath not found, skipping.");
                 return;
             }
 
@@ -71,7 +71,7 @@ namespace KernelFix
                 postfix: new HarmonyMethod(typeof(ContentFilePathLocaleFix), nameof(Postfix)));
 
             KernelFix.Instance.Log.LogInfo(
-                "[KF] ContentLocale: patched Pathfinder.Util.StringExtensions.ContentFilePath");
+                "ContentLocale: patched Pathfinder.Util.StringExtensions.ContentFilePath");
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace KernelFix
             _retryHooked = true;
             AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
             KernelFix.Instance.Log.LogWarning(
-                "[KF] ContentLocale: PathfinderAPI not loaded yet, will apply when it loads.");
+                "ContentLocale: PathfinderAPI not loaded yet, will apply when it loads.");
         }
 
         private static void OnAssemblyLoad(object sender, AssemblyLoadEventArgs args)

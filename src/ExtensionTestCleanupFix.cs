@@ -48,7 +48,7 @@ internal static class ExtensionTestCleanupFix
         var mi = AccessTools.Method(typeof(Hacknet.Misc.ExtensionTests), "CompleteExtensiontesting");
         if (mi == null)
         {
-            KernelFix.Instance.Log.LogWarning("[KF] ExtTest: CompleteExtensiontesting not found, skipping.");
+            KernelFix.Instance.Log.LogWarning("ExtTest: CompleteExtensiontesting not found, skipping.");
             return;
         }
 
@@ -57,7 +57,7 @@ internal static class ExtensionTestCleanupFix
             prefix: new HarmonyMethod(typeof(ExtensionTestCleanupFix).GetMethod(nameof(Prefix), flags)),
             postfix: new HarmonyMethod(typeof(ExtensionTestCleanupFix).GetMethod(nameof(Postfix), flags)));
 
-        KernelFix.Instance.Log.LogInfo("[KF] ExtTest: patched ExtensionTests.CompleteExtensiontesting");
+        KernelFix.Instance.Log.LogInfo("ExtTest: patched ExtensionTests.CompleteExtensiontesting");
     }
 
     /// <summary>

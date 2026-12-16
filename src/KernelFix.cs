@@ -64,7 +64,7 @@ namespace KernelFix
             if (!enabled)
             {
                 FeatureRegistry.Set(id, FeatureState.Disabled);
-                Instance.Log.LogDebug($"[KF] {id} disabled by config.");
+                Instance.Log.LogDebug($"{id} disabled by config.");
                 return;
             }
 
@@ -76,7 +76,7 @@ namespace KernelFix
             catch (Exception ex)
             {
                 FeatureRegistry.Set(id, FeatureState.Failed);
-                Instance.Log.LogError($"[KF] {id} failed to apply: {ex}");
+                Instance.Log.LogError($"{id} failed to apply: {ex}");
             }
         }
 
@@ -133,7 +133,7 @@ namespace KernelFix
                 bool baseEnabled = BaseEnabled(id);
 
                 Instance.Log.LogInfo(
-                    $"[KF] {id}: policy={policy}, global={globalState}, base={baseEnabled}");
+                    $"{id}: policy={policy}, global={globalState}, base={baseEnabled}");
 
                 if (policy == FeaturePolicy.Forbid)
                 {
@@ -143,12 +143,12 @@ namespace KernelFix
                         {
                             _suppressedFeatures.Add(id);
                             Instance.Log.LogInfo(
-                                $"[KF] {id}: suppressed the global feature for this extension session.");
+                                $"{id}: suppressed the global feature for this extension session.");
                         }
                         else
                         {
                             Instance.Log.LogError(
-                                $"[KF] {id}: global feature is active but this global KernelFix does not support session suppression; the extension cannot force vanilla behavior.");
+                                $"{id}: global feature is active but this global KernelFix does not support session suppression; the extension cannot force vanilla behavior.");
                         }
                     }
 
@@ -159,29 +159,29 @@ namespace KernelFix
                 {
                     if (globalState == FeatureState.Active)
                     {
-                        Instance.Log.LogInfo($"[KF] {id}: required feature is provided by global KernelFix.");
+                        Instance.Log.LogInfo($"{id}: required feature is provided by global KernelFix.");
                         continue;
                     }
 
                     ApplyExtensionFeature(id);
-                    Instance.Log.LogInfo($"[KF] {id}: required feature applied by extension.");
+                    Instance.Log.LogInfo($"{id}: required feature applied by extension.");
                     continue;
                 }
 
                 if (globalState == FeatureState.Active)
                 {
-                    Instance.Log.LogInfo($"[KF] {id}: global KernelFix provides this feature; extension skips.");
+                    Instance.Log.LogInfo($"{id}: global KernelFix provides this feature; extension skips.");
                     continue;
                 }
 
                 if (baseEnabled)
                 {
                     ApplyExtensionFeature(id);
-                    Instance.Log.LogInfo($"[KF] {id}: normal feature applied by extension.");
+                    Instance.Log.LogInfo($"{id}: normal feature applied by extension.");
                 }
                 else
                 {
-                    Instance.Log.LogInfo($"[KF] {id}: normal feature disabled in extension config.");
+                    Instance.Log.LogInfo($"{id}: normal feature disabled in extension config.");
                 }
             }
         }

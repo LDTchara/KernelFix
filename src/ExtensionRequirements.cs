@@ -26,7 +26,7 @@ internal sealed class ExtensionRequirements
         foreach (FeatureId id in FeatureIds.All)
         {
             if (result.Require.Contains(id) && result.Forbid.Contains(id))
-                log.LogError($"[KF] {id} appears in both RequireFeatures and ForbidFeatures; Forbid wins.");
+                log.LogError($"{id} appears in both RequireFeatures and ForbidFeatures; Forbid wins.");
         }
 
         return result;
@@ -59,12 +59,12 @@ internal sealed class ExtensionRequirements
 
             if (!FeatureIds.TryParse(name, out FeatureId id))
             {
-                log.LogWarning($"[KF] {listName}: unknown feature name '{name}' ignored.");
+                log.LogWarning($"{listName}: unknown feature name '{name}' ignored.");
                 continue;
             }
 
             if (!target.Add(id))
-                log.LogDebug($"[KF] {listName}: duplicate feature '{id}' ignored.");
+                log.LogDebug($"{listName}: duplicate feature '{id}' ignored.");
         }
     }
 }
