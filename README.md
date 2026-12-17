@@ -47,7 +47,6 @@ ForbidFeatures = EnableIRCDelayFix
 
 - `Require`：全局版 `Active` 时由全局提供；全局未提供时扩展自己应用。
 - `Forbid`：全局版 `Active` 时按当前扩展路径会话级压制全局补丁；扩展版不支持的全局独有功能名会被警告并忽略，不能假装能压制。
-- 扩展版不再提供 `EnableGlobalFeatures` 总开关。
 
 ### ⚠️ 兼容性说明
 - 需要 **Pathfinder** 框架，否则插件不会加载。
@@ -110,7 +109,6 @@ ForbidFeatures = EnableIRCDelayFix
 
 - `Require`: provided by the global build when it is `Active`; otherwise the extension applies it itself.
 - `Forbid`: when the global build is `Active`, the global patch is suppressed for the current extension path; unsupported global-only feature names are warned and ignored, not falsely treated as suppressible.
-- The extension build no longer exposes the `EnableGlobalFeatures` master switch.
 
 ### ⚠️ Compatibility
 - Requires **Pathfinder**; the plugin will not load without it.
